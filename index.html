@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عاشقتم</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css');
+    
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: Vazir, 'IRANSans', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 50%, #1e3a5f 100%);
+      color: #ffffff;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+    
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+    
+    .login-container {
+      max-width: 400px;
+      margin: 5rem auto;
+      background: rgba(138, 43, 226, 0.15);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(138, 43, 226, 0.3);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 8px 32px rgba(138, 43, 226, 0.3);
+    }
+    
+    .login-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #b794f6;
+      text-shadow: 0 0 20px rgba(183, 148, 246, 0.5);
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #d8b4fe;
+      font-size: 1.1rem;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(138, 43, 226, 0.4);
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+      font-family: Vazir, 'IRANSans', Tahoma, sans-serif;
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: #b794f6;
+      box-shadow: 0 0 15px rgba(183, 148, 246, 0.4);
+    }
+    
+    .login-button {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 1.2rem;
+      font-family: Vazir, 'IRANSans', Tahoma, sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+    }
+    
+    .login-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(139, 92, 246, 0.5);
+    }
+    
+    .error-message {
+      color: #fca5a5;
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    
+    .main-content {
+      display: none;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      text-align: center;
+      padding: 2rem 0;
+    }
+    
+    .main-title {
+      font-size: 3rem;
+      color: #b794f6;
+      text-shadow: 0 0 30px rgba(183, 148, 246, 0.6);
+      margin-bottom: 1rem;
+    }
+    
+    .subtitle {
+      font-size: 1.5rem;
+      color: #d8b4fe;
+      margin-bottom: 3rem;
+    }
+    
+    .sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+    
+    .section-card {
+      background: rgba(138, 43, 226, 0.15);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(138, 43, 226, 0.3);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .section-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 40px rgba(138, 43, 226, 0.4);
+      border-color: #b794f6;
+    }
+    
+    .section-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+      color: #b794f6;
+      margin-bottom: 1rem;
+    }
+    
+    .section-description {
+      color: #d8b4fe;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+    
+    .modal-content {
+      background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 100%);
+      border: 2px solid rgba(138, 43, 226, 0.5);
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 100%;
+      max-height: 80%;
+      overflow-y: auto;
+      position: relative;
+    }
+    
+    .close-button {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(138, 43, 226, 0.3);
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .close-button:hover {
+      background: rgba(138, 43, 226, 0.6);
+      transform: rotate(90deg);
+    }
+    
+    .moon-container {
+      text-align: center;
+    }
+    
+    .moon {
+      width: 200px;
+      height: 200px;
+      margin: 2rem auto;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .moon:hover {
+      transform: scale(1.05);
+    }
+    
+    .moon-svg {
+      width: 100%;
+      height: 100%;
+    }
+    
+    .moon-phase {
+      font-size: 1.2rem;
+      color: #b794f6;
+      margin-top: 1rem;
+    }
+    
+    .poem-text {
+      font-size: 1.3rem;
+      line-height: 2;
+      color: #d8b4fe;
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: rgba(138, 43, 226, 0.1);
+      border-radius: 15px;
+    }
+    
+    .rain-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+    
+    .rain-word {
+      position: absolute;
+      color: #b794f6;
+      font-size: 1.2rem;
+      animation: fall 4s linear;
+      text-shadow: 0 0 10px rgba(183, 148, 246, 0.8);
+    }
+    
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+    
+    .poems-grid {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .poem-card {
+      background: rgba(138, 43, 226, 0.1);
+      border: 1px solid rgba(138, 43, 226, 0.3);
+      border-radius: 15px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .poem-card:hover {
+      background: rgba(138, 43, 226, 0.2);
+      transform: translateX(-5px);
+    }
+    
+    .poem-card-text {
+      font-size: 1.2rem;
+      line-height: 2;
+      color: #d8b4fe;
+      text-align: center;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="stars" id="stars"></div>
+  <div class="rain-container" id="rainContainer"></div>
+  <div class="container h-full"><!-- فدات شم -->
+   <div class="login-container" id="loginContainer">
+    <h1 class="login-title">عاشقتما:)</h1>
+    <form id="loginForm">
+     <div class="form-group"><label class="form-label" for="username">نام کاربری</label> <input type="text" id="username" class="form-input" placeholder="اسم نازت:)">
+     </div>
+     <div class="form-group"><label class="form-label" for="password">رمز عبور</label> <input type="password" id="password" class="form-input" placeholder="لمز مامانی">
+     </div><button type="submit" class="login-button">بیا به قلب کوچولوم:(</button>
+     <div class="error-message" id="errorMessage"></div>
+    </form>
+   </div><!-- محتوای اصلی -->
+   <div class="main-content" id="mainContent">
+    <div class="header">
+     <h1 class="main-title">ستایش عزیزم</h1>
+     <p class="subtitle">برای تو که نور چشم منی</p>
+    </div>
+    <div class="sections">
+     <div class="section-card" onclick="openMoonModal()">
+      <div class="section-icon">
+       <svg viewbox="0 0 100 100" width="80" height="80"><defs>
+         <lineargradient id="moonIconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#b794f6;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#6366f1;stop-opacity:1" />
+         </lineargradient>
+        </defs> <circle cx="50" cy="50" r="35" fill="url(#moonIconGradient)" /> <circle cx="40" cy="35" r="5" fill="rgba(255,255,255,0.3)" /> <circle cx="55" cy="45" r="7" fill="rgba(255,255,255,0.3)" /> <circle cx="45" cy="60" r="4" fill="rgba(255,255,255,0.3)" />
+       </svg>
+      </div>
+      <h2 class="section-title">ماه من</h2>
+      <p class="section-description">دعوا نکن دختر باهام شعر بخون باهام:)د</p>
+     </div>
+     <div class="section-card" onclick="startRain()">
+      <div class="section-icon">
+       <svg viewbox="0 0 100 100" width="80" height="80"><defs>
+         <lineargradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#c084fc;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+         </lineargradient>
+        </defs> <path d="M50,85 C50,85 15,60 15,40 C15,25 25,15 35,15 C42,15 47,20 50,25 C53,20 58,15 65,15 C75,15 85,25 85,40 C85,60 50,85 50,85 Z" fill="url(#heartGradient)" stroke="rgba(183,148,246,0.5)" stroke-width="2" />
+       </svg>
+      </div>
+      <h2 class="section-title">کلیک کن دختر قشنگم</h2>
+      <p class="section-description">تو بهترینی من! بهت افتخار می‌کنم<br>
+       بارون...</p>
+     </div>
+     <div class="section-card" onclick="openPoemsModal()">
+      <div class="section-icon">
+       <svg viewbox="0 0 100 100" width="80" height="80"><defs>
+         <lineargradient id="bookGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+         </lineargradient>
+        </defs> <rect x="20" y="15" width="60" height="70" rx="3" fill="url(#bookGradient)" stroke="rgba(183,148,246,0.5)" stroke-width="2" /> <line x1="50" y1="15" x2="50" y2="85" stroke="rgba(255,255,255,0.3)" stroke-width="2" /> <line x1="30" y1="35" x2="45" y2="35" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round" /> <line x1="30" y1="45" x2="45" y2="45" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round" /> <line x1="30" y1="55" x2="45" y2="55" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round" /> <line x1="55" y1="35" x2="70" y2="35" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round" /> <line x1="55" y1="45" x2="70" y2="45" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round" /> <line x1="55" y1="55" x2="70" y2="55" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round" />
+       </svg>
+      </div>
+      <h2 class="section-title">عاشقتم</h2>
+      <p class="section-description">شعر:)</p>
+     </div>
+    </div>
+   </div>
+  </div><!-- مودال ماه -->
+  <div class="modal" id="moonModal">
+   <div class="modal-content"><button class="close-button" onclick="closeMoonModal()">×</button>
+    <div class="moon-container">
+     <h2 class="section-title">ماه من</h2>
+     <div class="moon" onclick="fillMoon()">
+      <svg class="moon-svg" viewbox="0 0 200 200"><defs>
+        <lineargradient id="moonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#b794f6;stop-opacity:1" />
+         <stop offset="100%" style="stop-color:#6366f1;stop-opacity:1" />
+        </lineargradient>
+        <clippath id="moonClip">
+         <circle cx="100" cy="100" r="90" />
+        </clippath>
+       </defs> <circle cx="100" cy="100" r="90" fill="url(#moonGradient)" opacity="0.3" /> <rect id="moonFill" x="0" y="200" width="200" height="200" fill="url(#moonGradient)" clip-path="url(#moonClip)" />
+      </svg>
+     </div>
+     <p class="moon-phase">کلیک <span id="clickCount">0</span> از 30</p>
+     <div class="poem-text" id="moonPoem">
+      روی ماه بزن:)...
+     </div>
+    </div>
+   </div>
+  </div><!-- مودال اشعار -->
+  <div class="modal" id="poemsModal">
+   <div class="modal-content"><button class="close-button" onclick="closePoemsModal()">×</button>
+    <h2 class="section-title">عاشقتم ستایش</h2>
+    <div class="poems-grid" id="poemsGrid"></div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      page_title: "دعوا نکن :)",
+      love_message: "برای تو که نور چشم منی"
+    };
+
+    // ایجاد ستاره‌ها
+    function createStars() {
+      const starsContainer = document.getElementById('stars');
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.width = Math.random() * 3 + 'px';
+        star.style.height = star.style.width;
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        starsContainer.appendChild(star);
+      }
+    }
+
+    // مدیریت ورود
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errorMessage = document.getElementById('errorMessage');
+      
+      if (username === 'ستایش' && password === '919') {
+        document.getElementById('loginContainer').style.display = 'none';
+        document.getElementById('mainContent').style.display = 'block';
+        errorMessage.textContent = '';
+      } else {
+        errorMessage.textContent = 'مامانی میتوه بیاد قربونش برم';
+      }
+    });
+
+    // مدیریت ماه
+    let moonClicks = 0;
+    const moonPoems = [
+      "عشق آمد و چون خون در رگم دوید",
+      "تو را د��ست می‌دارم به پایان این جهان",
+      "عاشقی آسان نمود اول، ولی افتاد مشکل‌ها",
+      "دل می‌رود ز دستم، صاحب‌دلان خدا را",
+      "گر همه کافرند در جهان، من مسلمان به عشقم",
+      "عشق چون آتشی است اندر دل فروزنده",
+      "به جز عشق تو دل را غمی دیگر نیست",
+      "عاشقم بر همه عالم، ولی بر تو بیشتر",
+      "نگار من که به مکتب نرفت و خط ننوشت",
+      "به عشق تو دل و دین همه کرده‌ام فدا",
+      "دلم گرفته ز دنیا و هر چه در اوست",
+      "تو آنکه گفته شود نیست مر ترا نام",
+      "عشق آتش است و دل هیزم آتش",
+      "گر چه پیری است عشق، تازه می‌شود دمادم",
+      "در آتش عشق تو جان من بسوخت",
+      "تو را چو�� جان خویش دوست می‌دارم",
+      "دلم به عشق تو خوش است و روح به یادت",
+      "نگاهت آرامش دلم است",
+      "با تو بودن بهشت من است",
+      "عشق تو در دل من جاودان است",
+      "تو همه هستی من هستی",
+      "به خدا که عشق تو در دل من ریشه دارد",
+      "دلم برای تو تنها می‌تپد",
+      "تو نور چشم و دل منی",
+      "عشق تو معنی ��ندگی من است",
+      "با تو هر روز عید است",
+      "تو ستاره درخشان آسمان دلم هستی",
+      "دلم همیشه با توست",
+      "عشق تو بزرگترین نعمت من است",
+      "تو را تا ابد دوست خواهم داشت"
+    ];
+
+    function fillMoon() {
+      if (moonClicks < 30) {
+        moonClicks++;
+        const fillHeight = 200 - (moonClicks * (200 / 30));
+        document.getElementById('moonFill').setAttribute('y', fillHeight);
+        document.getElementById('clickCount').textContent = moonClicks;
+        document.getElementById('moonPoem').textContent = moonPoems[moonClicks - 1];
+      }
+    }
+
+    function openMoonModal() {
+      document.getElementById('moonModal').style.display = 'flex';
+    }
+
+    function closeMoonModal() {
+      document.getElementById('moonModal').style.display = 'none';
+    }
+
+    // باران کلمات
+    const rainWords = [
+      'تو بهترینی', 'دوستت دارم', 'عاشقتم', 'قشنگم', 'بهت افتخار میکنم',
+      'نور چشمم', 'جان دلم', 'عزیزم', 'گلم', 'فدات شم',
+      'ماه من', 'ستاره‌ام', 'جیگرم', 'خوشگلم', 'دلبرم'
+    ];
+
+    function startRain() {
+      const container = document.getElementById('rainContainer');
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          const word = document.createElement('div');
+          word.className = 'rain-word';
+          word.textContent = rainWords[Math.floor(Math.random() * rainWords.length)];
+          word.style.left = Math.random() * 100 + '%';
+          word.style.top = '-50px';
+          container.appendChild(word);
+          
+          setTimeout(() => {
+            word.remove();
+          }, 4000);
+        }, i * 200);
+      }
+    }
+
+    // شعره
+    const lovePoems = [
+      "��شق آمد و من بنده او شدم / دل داده و جان داده و دی����نه او شدم",
+      "تا عشق نشد پیدا، کسی نشد رسوا / تا ماهی نشد صیاد، دریا نشد پیدا",
+      "دل می‌برد از من و صبورم می‌دارد / کار عجب می‌بینم و مغرورم می‌دارد",
+      "گر همه کافرند در جهان، من مسلمان به عشقم / جز محبت نیست کاری، بنده فرمان به عشقم",
+      "به جز عشق تو دل را غمی دیگر نیست / به غیر از تو مرا یار مهربان نیست",
+      "عاشقم بر همه عالم، ولی بر تو بیشتر / هر کجا رفتم دلم را یادگاری هست از تو",
+      "نگار من که به مکتب نرفت و خط ننوشت / به غمزه مسئله‌ی صد معلم آموخت",
+      "به عشق تو دل و دین همه کرده‌ام فدا / چه سود که نشود کار من به فریادت",
+      "دلم گرفته ز دنیا و هر چه در اوست / مگر خیالی از آن روی زیبا در اوست",
+      "تو آنکه گفته شود نیست مر ترا نام / که نام هر چه کنند آخر آید از تو",
+      "عشق آتش است و دل هیزم آتش / هیزم نسوزد گر نیفتد در آتش",
+      "گر چه پیری است عشق، تازه می‌شود دمادم / گر چه پا بندش بود، بر فلک پرد دمادم",
+      "در آتش عشق تو جان من بسوخت / ولی ز عشق تو دل را خوشی فزون شد",
+      "تو را چون جان خویش دوست می‌دارم / به پاس عشق تو صد جان فدا کنم",
+      "دلم به عشق تو خوش است و روح به یادت / نمی‌توان که دل از یاد تو جدا کنم",
+      "نگاهت آرامش دلم است و نور چشمم / خوشا به حال کسی کو به عشق تو افتد",
+      "با تو بودن بهشت من است در این دنیا / بی تو هر جا که باشم، دل پر از درد است",
+      "عشق تو در دل من جاودان است و پایدار / تا جان در تن دارم، عاشق تو خواهم بود",
+      "تو همه هستی من هستی، تو همه زندگی من / بدون تو این دنیا بی‌معنی است و تاریک",
+      "به خدا که عشق تو در دل من ریشه دارد / نه باد می‌برد آن را، نه طوفان و نه سیل",
+      "دلم برای تو تنها می‌تپد شب و روز / تو مهربان‌ترین یار و یاور منی",
+      "تو نور چشم و دل منی، تو جان من / بی‌تو نمی‌توانم زیست، تو همه منی",
+      "عشق تو معنی زندگی من است و هدفش / با تو هر روز تازه می‌شود و زیباتر",
+      "با تو هر روز عید است و جشن و شادی / دستت را می‌گیرم و تا ابد نمی‌رهم",
+      "تو ستاره درخشان آسمان دلم هستی / نورت راه مرا در تاریکی‌ها روشن می‌کند",
+      "دلم همیشه با توست، هر جا که باشی / خیالت همراه من است شب و روز",
+      "عشق تو بزرگترین نعمت من است در دنیا / شکر خدا ک�� تو را به من عطا کرده",
+      "تو را تا ابد دوست خواهم داشت و عاشقت / عشق ما جاودان است و هیچ‌گاه نمی‌میرد",
+      "دلم برای تو پر از مهر است و محبت / تو تنها کسی هستی که دلم را می‌فهمی",
+      "با تو دنیا زیباست و پر از رنگ و نور / دستت در دستم و قلبت با قلبم"
+    ];
+
+    function openPoemsModal() {
+      const grid = document.getElementById('poemsGrid');
+      grid.innerHTML = '';
+      lovePoems.forEach(poem => {
+        const card = document.createElement('div');
+        card.className = 'poem-card';
+        card.innerHTML = `<p class="poem-card-text">${poem}</p>`;
+        grid.appendChild(card);
+      });
+      document.getElementById('poemsModal').style.display = 'flex';
+    }
+
+    function closePoemsModal() {
+      document.getElementById('poemsModal').style.display = 'none';
+    }
+
+    // بستن ��ودال‌ها با کلیک بیرون
+    window.onclick = function(event) {
+      if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+      }
+    }
+
+    async function onConfigChange(config) {
+      const title = config.page_title || defaultConfig.page_title;
+      const message = config.love_message || defaultConfig.love_message;
+      
+      const titleElement = document.querySelector('.main-title');
+      const subtitleElement = document.querySelector('.subtitle');
+      
+      if (titleElement) titleElement.textContent = title;
+      if (subtitleElement) subtitleElement.textContent = message;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['page_title', config.page_title || defaultConfig.page_title],
+          ['love_message', config.love_message || defaultConfig.love_message]
+        ])
+      });
+    }
+
+    // شروع
+    createStars();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b4bc8aa211de191',t:'MTc2Njg2OTYwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
